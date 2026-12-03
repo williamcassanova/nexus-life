@@ -1,3 +1,4 @@
+import {canWork,useEnergy} from './desktop-mode.mjs';
 const MAX_TABS=6;
 export function initComputer(s){s.computer??={version:1,next:2,active:1,tabs:[{id:1,pages:[''],index:0}],history:[],task:null};return s.computer}
 export function currentTab(c){return c.tabs.find(t=>t.id===c.active)||c.tabs[0]}
@@ -13,6 +14,6 @@ const tasks=[
 [{q:'Video 30 detik perlu alur jelas. Urutan terbaik?',a:['Penutup, isi, pembuka','Isi, penutup, pembuka','Pembuka, isi, penutup'],correct:2}],
 [{q:'Landing page toko memerlukan tombol yang jelas. Pilih label terbaik.',a:['Lihat katalog','Klik ini entah apa','...'],correct:0}],
 [{q:'Pendapatan Rp80.000 dan biaya Rp30.000. Berapa laba?',a:['Rp110.000','Rp50.000','Rp30.000'],correct:1}]];
-export function beginTask(s,jobs,index){const c=initComputer(s),j=jobs[index];if(!j||!tasks[index]||(j.app&&!s.owned.includes(j.app))||s.energy<j.energy)return false;c.task={index,day:s.day};return true}
+export function beginTask(s,jobs,index){const c=initComputer(s),j=jobs[index];if(!j||!tasks[index]||(j.app&&!s.owned.includes(j.app))||!canWork(s,j.energy))return false;c.task={index,day:s.day};return true}
 export function taskQuestion(s){const t=initComputer(s).task;return t?tasks[t.index]?.[0]:null}
-export function submitTask(s,jobs,answer){const c=initComputer(s),t=c.task;if(!t)return {ok:false,reason:'Pilih pekerjaan terlebih dahulu.'};const j=jobs[t.index],q=taskQuestion(s);if(!j||!q||!Number.isInteger(answer))return {ok:false,reason:'Pilih jawaban.'};if(answer!==q.correct)return {ok:false,reason:'Jawaban belum tepat. Coba lagi.'};if(s.energy<j.energy||(j.app&&!s.owned.includes(j.app)))return {ok:false,reason:'Energi atau software tidak mencukupi.'};c.task=null;s.energy-=j.energy;s.jobs++;return {ok:true,pay:j.pay,name:j.name}}
+export function submitTask(s,jobs,answer){const c=initComputer(s),t=c.task;if(!t)return {ok:false,reason:'Pilih pekerjaan terlebih dahulu.'};const j=jobs[t.index],q=taskQuestion(s);if(!j||!q||!Number.isInteger(answer))return {ok:false,reason:'Pilih jawaban.'};if(answer!==q.correct)return {ok:false,reason:'Jawaban belum tepat. Coba lagi.'};if(!canWork(s,j.energy)||(j.app&&!s.owned.includes(j.app)))return {ok:false,reason:'Software atau persyaratan tugas tidak mencukupi.'};c.task=null;useEnergy(s,j.energy);s.jobs++;return {ok:true,pay:j.pay,name:j.name}}

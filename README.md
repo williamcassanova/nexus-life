@@ -243,3 +243,12 @@ Dengan Chromium yang sudah dibuka menggunakan remote debugging port 9337 dan dev
 - Promotion requires completed shifts and skill milestones; four levels with increasing virtual pay. An acquisition of the employer ends the employment on the next simulated day.
 - Competition figures estimate eligible NPCs, not individual simulated interviews. Portfolios and quizzes use simple rule-based scoring. Workplaces reuse existing office interiors.
 - Career unit tests, mobile touch workflows for application, academy and office salary, all previous unit suites, and gameplay regression passed. Latest browser tests used Canvas fallback, not verified Safari/WebGL rendering.
+
+## v3.0 — Nexus OS / Desktop-only
+- Launch directly into the virtual laptop. No character exploration, world renderer, travel, physical needs or mandatory rest. Jobs and employment are accessible remotely from apps.
+- Existing economy, NPC, business, creative editor and career saves are retained. Legacy pending personal delivery orders are refunded once during migration; previously owned personal assets remain recorded.
+- Compact default desktop, categorized searchable Start menu, configurable shortcuts, three wallpapers, two UI densities, pinned taskbar apps and dedicated SVG icons for all 35 apps.
+- Next-day control advances the fictional economy. Existing job and contract rules remain, except physical location, work-hour and energy requirements in desktop mode.
+- Build no longer includes Three.js. Old world source and unit tests are retained for compatibility, not used by the production entry point.
+- All 25 unit/logic suites passed. Browser touch tests opened, maximized, minimized, restored and closed all 35 apps; 20 consecutive jobs without rest, remote salary payment and four viewport sizes passed. Real Safari verification remains outstanding.
+- Production transfer size is approximately 67 kB gzip (HTML, CSS and JS).

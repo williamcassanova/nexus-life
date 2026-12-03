@@ -1,3 +1,4 @@
+import {canWork,useEnergy} from './desktop-mode.mjs';
 import {initSociety} from './society.mjs';
 import {districts} from './geography.mjs';
 export const sectors=[
@@ -27,4 +28,4 @@ export function acquisitionPrice(f){return Math.max(1000,Math.ceil(firmValue(f)*
 export function acquire(s,id){const c=initCivilization(s),f=c.companies.find(f=>f.id===id);if(!f||f.player)return false;const owner=initSociety(s).people.find(n=>n.id===f.owner),price=acquisitionPrice(f);if(!owner||s.cash<price)return false;s.cash-=price;owner.cash+=price;f.player=true;f.owner=null;event(c,s.day,f.name+' diakuisisi pemain.');return true}
 export function withdraw(s,id,amount){const f=initCivilization(s).companies.find(f=>f.id===id&&f.player);if(!f||!Number.isSafeInteger(amount)||amount<1||amount>f.cash)return false;f.cash-=amount;s.cash+=amount;return true}
 export function fund(s,id,amount){const f=initCivilization(s).companies.find(f=>f.id===id&&f.player);if(!f||!Number.isSafeInteger(amount)||amount<1||amount>s.cash)return false;s.cash-=amount;f.cash+=amount;return true}
-export function completeShift(s,id){const c=initCivilization(s),j=c.jobs.find(j=>j.id===id&&j.status==='open'),f=j&&c.companies.find(f=>f.id===j.firm&&!f.player);if(!j||!f||j.expires<s.day||s.energy<10||f.cash<j.pay)return false;f.cash-=j.pay;f.costs+=j.pay;s.cash+=j.pay;s.energy-=10;s.jobs++;s.rep++;j.status='done';return true}
+export function completeShift(s,id){const c=initCivilization(s),j=c.jobs.find(j=>j.id===id&&j.status==='open'),f=j&&c.companies.find(f=>f.id===j.firm&&!f.player);if(!j||!f||j.expires<s.day||!canWork(s,10)||f.cash<j.pay)return false;f.cash-=j.pay;f.costs+=j.pay;s.cash+=j.pay;useEnergy(s,10);s.jobs++;s.rep++;j.status='done';return true}
