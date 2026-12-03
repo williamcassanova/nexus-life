@@ -1,0 +1,32 @@
+import assert from 'node:assert/strict';
+const endpoint=process.env.CDP_URL||'http://127.0.0.1:9337';
+const game=process.env.GAME_URL||'http://127.0.0.1:5173';
+const tabs=await (await fetch(endpoint+'/json')).json();
+const tab=tabs.find(t=>t.type==='page');
+const ws=new WebSocket(tab.webSocketDebuggerUrl);await new Promise(r=>ws.addEventListener('open',r,{once:true}));let seq=0;const pending=new Map(),errors=[];ws.addEventListener('message',e=>{const m=JSON.parse(e.data);if(m.id&&pending.has(m.id)){const [resolve,reject]=pending.get(m.id);pending.delete(m.id);m.error?reject(Error(m.error.message)):resolve(m.result)}if(m.method==='Runtime.exceptionThrown')errors.push(m.params.exceptionDetails.text+' '+(m.params.exceptionDetails.exception?.description||''))});
+const cmd=(method,params={})=>new Promise((resolve,reject)=>{const id=++seq;pending.set(id,[resolve,reject]);ws.send(JSON.stringify({id,method,params}))});
+const wait=ms=>new Promise(r=>setTimeout(r,ms));async function evaluate(expression){const r=await cmd('Runtime.evaluate',{expression,returnByValue:true,awaitPromise:true});if(r.exceptionDetails)throw Error(r.exceptionDetails.exception?.description||r.exceptionDetails.text);return r.result.value}
+async function until(expression,timeout=15000){const start=Date.now();while(Date.now()-start<timeout){if(await evaluate(expression))return;await wait(250)}throw Error('Timeout: '+expression)}
+async function click(sel){await until(`!!document.querySelector(${JSON.stringify(sel)})`);await evaluate(`document.querySelector(${JSON.stringify(sel)}).click()`)}
+
+await cmd('Runtime.enable');await cmd('Page.enable');
+await cmd('Emulation.setDeviceMetricsOverride',{width:390,height:844,deviceScaleFactor:1,mobile:true});
+await cmd('Emulation.setTouchEmulationEnabled',{enabled:true,maxTouchPoints:2});
+async function tap(sel){await until(`!!document.querySelector(${JSON.stringify(sel)})`);const p=await evaluate(`(()=>{const e=document.querySelector(${JSON.stringify(sel)});e.scrollIntoView({block:'nearest',inline:'nearest'});const r=e.getBoundingClientRect();const x=r.x+r.width/2,y=r.y+r.height/2;return{x,y,hit:e.contains(document.elementFromPoint(x,y)),actual:document.elementFromPoint(x,y)?.outerHTML.slice(0,150)}})()`);assert.ok(p.hit,sel+' obstructed: '+JSON.stringify(p));await cmd('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[{x:p.x,y:p.y}]});await cmd('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});await wait(100)}
+
+async function load(save){const source=save===null?"localStorage.removeItem('nexus-life-save')":"localStorage.setItem('nexus-life-save',"+JSON.stringify(JSON.stringify(save))+")";const {identifier}=await cmd('Page.addScriptToEvaluateOnNewDocument',{source});await cmd('Page.navigate',{url:game});await until("!!document.querySelector('#desktop')");await cmd('Page.removeScriptToEvaluateOnNewDocument',{identifier})}
+async function launch(id){await tap('#startbtn');const el='#startmenu [data-open='+JSON.stringify(id)+']';await evaluate("document.querySelector('#appsearch').value='';document.querySelector('#appsearch').dispatchEvent(new Event('input'))");await tap(el);await until(`document.querySelector(${JSON.stringify('.window[data-id='+JSON.stringify(id)+']')})?.classList.contains('foreground-window')`)}
+async function check(sel){const r=await evaluate(`(()=>{const e=document.querySelector(${JSON.stringify(sel)}),r=e.getBoundingClientRect();return {x:r.x,y:r.y,right:r.right,bottom:r.bottom,w:r.width,h:r.height,iw:innerWidth,ih:innerHeight}})()`);assert.ok(r.w>0&&r.h>0&&r.x>=-.5&&r.y>=-.5&&r.right<=r.iw+.5&&r.bottom<=r.ih+.5,sel+' '+JSON.stringify(r))}
+
+await load(null);
+await launch('Calculator');await evaluate("document.querySelector('#calc-input').value='(10+5)*2'");await tap('#calc-form [type=submit]');assert.equal(await evaluate("document.querySelector('#calc-result').textContent"),'30');
+await launch('Terminal');await evaluate("document.querySelector('#term-input').value='new Uji.txt'");await tap('#term-form [type=submit]');assert.ok(await evaluate("document.querySelector('#term-log').textContent.includes('Dokumen dibuat')"));
+await launch('Notepad');await evaluate("(()=>{const e=document.querySelector('#note-select');e.selectedIndex=1;e.dispatchEvent(new Event('change'))})()");
+await evaluate("document.querySelector('#note-content').value='Catatan tersimpan'");await tap('#note-form [type=submit]');assert.equal(await evaluate("JSON.parse(localStorage.getItem('nexus-life-save')).workspace.files[0].content"),'Catatan tersimpan');
+await launch('Files');assert.ok(await evaluate("document.querySelector('#body-Files').textContent.includes('Uji.txt')"));await launch('Task Manager');assert.ok(await evaluate("document.querySelector('#body-Task-Manager').textContent.includes('Calculator')"));
+await launch('Store');await tap('#body-Store [data-act="buy:Design Pro"]');await until("document.querySelector('#body-Downloads').textContent.includes('Mengunduh')");await tap('#body-Downloads [data-act^="cancel:"]');assert.equal(await evaluate("JSON.parse(localStorage.getItem('nexus-life-save')).cash"),20000);
+await launch('Store');await tap('#body-Store [data-act="buy:Design Pro"]');await until("JSON.parse(localStorage.getItem('nexus-life-save')).owned.includes('Design Pro')");assert.equal(await evaluate("JSON.parse(localStorage.getItem('nexus-life-save')).cash"),15500);console.log('PASS download cancellation, refund and installation');
+await launch('Settings');await evaluate("document.querySelector('#theme-choice').value='dark';document.querySelector('#icon-size').value='small'");await tap('#body-Settings [data-act=apply]');assert.equal(await evaluate("document.querySelector('#desktop').dataset.theme"),'dark');assert.equal(await evaluate("document.querySelector('#desktop').dataset.iconSize"),'small');
+await tap('#showdesk');await evaluate("document.querySelector('#desktop-icons [data-open=Browser]').dispatchEvent(new MouseEvent('contextmenu',{bubbles:true,clientX:40,clientY:40}))");await tap('#desktop-context [data-context=task]');assert.ok(await evaluate("!JSON.parse(localStorage.getItem('nexus-life-save')).desktopPrefs.taskPins.includes('Browser')"));
+console.log('PASS calculator, terminal, Notepad, shared files, task manager, theme, icon size and context menu');
+assert.deepEqual(errors,[]);await cmd('Emulation.clearDeviceMetricsOverride');await cmd('Emulation.setTouchEmulationEnabled',{enabled:false});ws.close();

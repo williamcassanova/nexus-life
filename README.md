@@ -252,3 +252,11 @@ Dengan Chromium yang sudah dibuka menggunakan remote debugging port 9337 dan dev
 - Build no longer includes Three.js. Old world source and unit tests are retained for compatibility, not used by the production entry point.
 - All 25 unit/logic suites passed. Browser touch tests opened, maximized, minimized, restored and closed all 35 apps; 20 consecutive jobs without rest, remote salary payment and four viewport sizes passed. Real Safari verification remains outstanding.
 - Production transfer size is approximately 67 kB gzip (HTML, CSS and JS).
+
+## v3.1 — System utilities
+- Five new built-in apps: Task Manager, Terminal, Notepad, Calculator and Downloads.
+- Terminal provides an allowlisted simulation of file, arithmetic and app commands; it never invokes a real shell. Calculator uses a restricted arithmetic parser.
+- Notepad shares documents with File Explorer; Explorer supports name/recent sorting. Store offers a persistent simulated download queue, completion and cancellation refunds.
+- Task Manager displays simulated resource usage and can close virtual apps. Dark/light appearance, three icon sizes and desktop/taskbar context-menu pinning.
+- All 26 logic suites and 40 application window touch tests passed; four viewport sizes passed. Utility integration tests passed, including download/refund and theme controls.
+- Hardware readings and downloads are fictional. Actual Safari and real-device long-press behavior remain unverified. No arbitrary device-resolution changes or real executable installation.
