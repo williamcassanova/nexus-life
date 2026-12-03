@@ -230,3 +230,16 @@ Dengan Chromium yang sudah dibuka menggunakan remote debugging port 9337 dan dev
 - Three per-home interior color themes, two extra jackets, smartphone activity page and contextual face-to-face NPC dialogue with saved conversation history.
 - Existing saves migrate without resetting progress. Interior geometry is still shared between primary houses; decoration items remain shared inventory. Cooking is menu-based, not a fully animated simulation. NPC dialogue remains rule-based.
 - Daily-life unit tests, all prior unit suites, ten mock-renderer scene checks, and mobile touch tests for cooking, local shopping and intercity home selection passed. Real Safari rendering and FPS remain unverified.
+
+## v2.6 — Creator Studio
+- Editable title-card video timeline with up to 12 scenes, durations, captions, background colors, fade/slide motions and playback.
+- Independently positioned poster objects, file search and project duplication.
+- HTML/CSS preview restricted to an allowlisted static subset in a sandboxed iframe.
+- Saved projects can be published to fictional creator platforms with persistent thumbnails and rule-based audience scores. No real media encoding or online uploads.
+
+## v2.7 — Professional Career
+- Career Center offers four career tracks, company vacancies, two-question interviews, skill courses and project portfolios.
+- Accepted employees must visit the designated shared office and complete a task during the game workday. Each successful shift advances game time by an hour, consumes virtual energy and transfers pay from the NPC firm's cash to the player.
+- Promotion requires completed shifts and skill milestones; four levels with increasing virtual pay. An acquisition of the employer ends the employment on the next simulated day.
+- Competition figures estimate eligible NPCs, not individual simulated interviews. Portfolios and quizzes use simple rule-based scoring. Workplaces reuse existing office interiors.
+- Career unit tests, mobile touch workflows for application, academy and office salary, all previous unit suites, and gameplay regression passed. Latest browser tests used Canvas fallback, not verified Safari/WebGL rendering.
