@@ -198,3 +198,12 @@ Dengan Chromium yang sudah dibuka menggunakan remote debugging port 9337 dan dev
 - Thirty-day operational reports, staffing costs, capital purchases and logistics transaction history. Reports use a simplified operational surplus, not full accrual accounting.
 - Management requires an acquired NPC firm. Legacy player-founded factories and service businesses retain separate systems. Logistics/sales staff are recorded and paid but do not yet independently affect output or demand; NPC managers automate production and servicing only. Delivery vehicles are capacity records, not new animated world vehicles.
 - Existing save migration, unit checks, scene-logic and mobile touch workflow tests.
+
+## v2.2 — Autonomous Society
+- Existing residents have household membership, city of residence, adult age, education level, course enrollment and bounded personal histories.
+- Household migration costs are debited from NPC balances; physical NPC agents relocate to their assigned city when required.
+- NPCs can take five-day courses, gain skills, change careers and establish new firms funded from their own cash. New firms compete in the existing common market.
+- Population grows through adult newcomers each seventh game day, capped at 180 residents. Company growth is capped at 48 firms; visible NPC agents remain 25.
+- Civilization app offers census, searchable paginated resident profiles, household members, company directory and event timeline. Nexus Daily now reports simulation events.
+- Household membership represents shared housing, not simulated biological genealogy. Ages are static, migration is simplified, and no birth/death simulation or separate local market per city is implemented.
+- 29 autonomy assertions, 100-day autonomy/company simulation, mobile touch integration, and regression checks.
