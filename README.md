@@ -160,3 +160,10 @@ Dengan Chromium yang sudah dibuka menggunakan remote debugging port 9337 dan dev
 - Files and all five premium apps have a local virtual document editor with create/edit/save/delete. These are text-based workspaces, not actual video renderers, code execution environments or AI models.
 - Chromium touch emulation tested all 29 apps for open/minimize/restore/maximize/close, file creation/save, and social navigation. Existing gameplay regression passed in 2D fallback.
 - No real Safari device testing, exhaustive testing of every in-app action, or new 3D art in this release.
+
+## v1.7 — Visual refinement
+- Procedural tiled grass, asphalt, wood and tile textures; facade details and drifting clouds.
+- Shared capsule geometry, refined stylized human features, clothing details, articulated ankles and revised gait.
+- Four distinct service interior layouts (retail, cafe, office, business) with matching collision and Canvas fallback layout.
+- Existing compact emoji-free UI and desktop controls retained.
+- Visual unit checks and Three.js scene-logic checks with a mock renderer passed. Headless Chromium GPU process crashed even with SwiftShader, so actual WebGL rendering, appearance, FPS and Safari remain unverified. The game still supports Canvas fallback. Assets are stylized rather than photorealistic.
