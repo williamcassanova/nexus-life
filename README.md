@@ -106,3 +106,10 @@ Dengan Chromium yang sudah dibuka menggunakan remote debugging port 9337 dan dev
 - Two purchasable vehicles and basic arcade vehicle movement outside buildings.
 - Vehicle movement uses the existing simplified collision system, not realistic driving physics. Residential interiors reuse one layout; 3D vehicle and decor visuals have not been checked directly on Safari.
 - Personal-life and vehicle unit tests, plus Chromium smoke coverage for shopping, inventory, packages, chat, and residence listings.
+
+## v1.0 — Quality update
+- Four graphics presets, render frame caps, adjustable pixel ratio and view distance, optional shadows, filmic tone mapping and continuous daylight.
+- Static outdoor geometry instancing to reduce draw calls, live FPS/draw-call monitor.
+- Optional synthesized ambience, footsteps, birds and engine audio, volume control.
+- World and desktop settings, persistent preferences, basic save validation and storage failure warning.
+- Visual assets remain stylized procedural models. Real-device FPS, RAM, audio and WebGL visual quality are not yet benchmarked on iOS; browser regression results should be checked separately.

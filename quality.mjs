@@ -1,0 +1,5 @@
+export const presets={low:{fps:30,dpr:.85,distance:34,shadow:false},balanced:{fps:30,dpr:1.25,distance:48,shadow:false},high:{fps:60,dpr:1.5,distance:65,shadow:true},canvas:{fps:30,dpr:1,distance:34,shadow:false}};
+export function preferences(s){const old=s.preferences||{};s.preferences={quality:Object.hasOwn(presets,old.quality)?old.quality:'balanced',audio:old.audio===true,volume:Number.isFinite(old.volume)?Math.max(0,Math.min(1,old.volume)):.35};return s.preferences}
+export function daylight(hour){const h=((hour%24)+24)%24;const sun=Math.max(0,Math.sin((h-6)/12*Math.PI));return {sun,ambient:.65+sun*1.3,direct:.12+sun*2.1,twilight:Math.max(0,1-Math.min(Math.abs(h-6),Math.abs(h-18))/2)}}
+export function frameDue(now,last,fps){return now-last>=1000/fps-1}
+export function validSave(s){return !!s&&typeof s==='object'&&Number.isFinite(s.cash)&&s.cash>=0&&Array.isArray(s.owned)&&Number.isInteger(s.day)&&s.day>=1&&Number.isFinite(s.hour)&&s.hour>=0&&s.hour<24&&Number.isFinite(s.minute)&&s.minute>=0&&s.minute<60&&(!s.position||(Number.isFinite(s.position.x)&&Number.isFinite(s.position.y)))}
