@@ -89,3 +89,11 @@ Dengan Chromium yang sudah dibuka menggunakan remote debugging port 9337 dan dev
 - NPC purchases and rents debit NPC balances; wages credit NPC balances. Non-rental regional assets still use simulated operating revenue.
 - Engine tests: tests/empire.mjs, tests/society.mjs, tests/movement.mjs.
 - Browser interface and Safari performance need further validation. Existing service company and new manufacturing businesses are separate; territorial assets are fictional concessions.
+
+## v0.8 — Expanded World
+- Peta berukuran 3200×1960 unit, empat kali luas area awal, dengan 4 distrik dan 31 titik lokasi.
+- Perumahan, minimarket, desa, kebun, pusat bisnis, kompleks properti, industri dan 8 kendaraan lalu lintas otomatis.
+- Interior layanan bersama untuk lokasi bisnis; dekati meja layanan untuk membuka aplikasi terkait.
+- Peta interaktif dengan pilihan tujuan dan pathfinding grid sederhana untuk pemain.
+- Kendaraan hanya lalu lintas dekoratif, belum dapat dikendarai atau memiliki collision. Tidak semua bangunan dapat dimasuki, lokasi usaha merupakan hub bersama dan belum model properti individual.
+- 69 assertion unit lulus; build lulus. Pengujian visual dan browser versi 0.8 belum dilakukan.
