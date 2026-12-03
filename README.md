@@ -45,3 +45,14 @@ npm run preview
 
 ## Smoke test Chromium
 Dengan Chromium yang sudah dibuka menggunakan remote debugging port 9337 dan dev server berjalan, jalankan `node tests/smoke.mjs`. Tes memakai profil browser khusus karena menghapus save pada origin game.
+
+## v0.3 — Living Internet
+
+- NexusSearch merangking situs berdasarkan kata kunci; 15 situs virtual.
+- ViewTube, ClipTok, InstaLife dan StreamLive memiliki kanal, konten, pengikut, tayangan, komentar NPC dan pendapatan terpisah.
+- NexMarket: pembelian persediaan, penjualan kepada NPC, riwayat transaksi.
+- Nexus Business: daftar usaha, kontrak klien, perekrutan dan biaya gaji.
+- Nexus Daily, Nexus Mail, Market Lab (grafik fiktif edukatif, tanpa transaksi pasar).
+- Nilai inventaris dan modal usaha masuk ke kekayaan bersih; leaderboard NPC berubah mengikuti hari simulasi.
+- Semua konten dan transaksi hanya ada di game. Konten multimedia masih berupa metadata simulatif, bukan video/live aktual.
+- Smoke test mencakup pencarian, posting, jual beli, perusahaan, dan kotak masuk.
