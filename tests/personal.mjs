@@ -1,0 +1,7 @@
+import assert from 'node:assert/strict';
+import {initPersonal,advancePersonal,orderItem,collectOrder,useItem,buyResidence,moveResidence,personalWorth,buyVehicle,selectVehicle} from '../personal.mjs';
+const s={cash:20000,day:1,hour:8,minute:0,energy:100};const p=initPersonal(s);
+assert.equal(p.home,'house');assert.equal(p.inventory.meal,2);assert.equal(orderItem(s,'meal'),true);assert.equal(s.cash,16500);assert.equal(collectOrder(s,1,true),false);s.minute=30;advancePersonal(s);assert.ok(p.food<100);assert.ok(p.water<100);assert.equal(collectOrder(s,1,false),false);assert.ok(collectOrder(s,1,true));assert.equal(p.inventory.meal,3);assert.equal(useItem(s,'meal'),true);assert.equal(p.food,100);assert.equal(p.inventory.meal,2);assert.equal(orderItem(s,'green'),true);s.hour=9;advancePersonal(s);assert.ok(collectOrder(s,2,true));assert.equal(useItem(s,'green'),true);assert.equal(p.outfit,'green');assert.equal(buyResidence(s,'res1'),false);s.cash=90000000;assert.equal(buyResidence(s,'res1'),true);assert.equal(moveResidence(s,'res1'),true);assert.equal(personalWorth(s),85000000);assert.equal(moveResidence(s,'res3'),false);assert.equal(orderItem(s,'water',-1),false);
+console.log('PASS personal: 23 assertions');
+
+s.cash=9000000;assert.equal(buyVehicle(s,'usedcar'),true);assert.equal(s.cash,1000000);assert.equal(selectVehicle(s,'usedcar'),true);assert.equal(selectVehicle(s,'citycar'),false);assert.equal(personalWorth(s),93000000);console.log('PASS vehicle: 5 assertions');

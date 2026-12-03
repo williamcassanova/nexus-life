@@ -97,3 +97,12 @@ Dengan Chromium yang sudah dibuka menggunakan remote debugging port 9337 dan dev
 - Peta interaktif dengan pilihan tujuan dan pathfinding grid sederhana untuk pemain.
 - Kendaraan hanya lalu lintas dekoratif, belum dapat dikendarai atau memiliki collision. Tidak semua bangunan dapat dimasuki, lokasi usaha merupakan hub bersama dan belum model properti individual.
 - 69 assertion unit lulus; build lulus. Pengujian visual dan browser versi 0.8 belum dilakukan.
+
+## v0.9 — Personal Life
+- Smartphone overlay for shopping, inventory, package tracking, chat, private homes, and garage.
+- Meals, drinks, basic needs, and six-hour sleep; deliveries become collectible after 30 simulated minutes at the active home.
+- Three purchasable private residences and the free starter home, with active residence mapped to its physical building.
+- Four jacket colors and three optional room decorations, visible in the 3D renderer.
+- Two purchasable vehicles and basic arcade vehicle movement outside buildings.
+- Vehicle movement uses the existing simplified collision system, not realistic driving physics. Residential interiors reuse one layout; 3D vehicle and decor visuals have not been checked directly on Safari.
+- Personal-life and vehicle unit tests, plus Chromium smoke coverage for shopping, inventory, packages, chat, and residence listings.
