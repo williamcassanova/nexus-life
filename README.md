@@ -144,3 +144,11 @@ Dengan Chromium yang sudah dibuka menggunakan remote debugging port 9337 dan dev
 - 17 physical NPC agents instead of five, with additional district-local destinations and distance-based rendering.
 - Deterministic clear/cloudy/rainy weather changes every three in-game hours, animated rain overlay, weather-dependent lighting and nighttime street lamps.
 - 183 unit assertions and browser smoke suite passed in Canvas fallback. Full 3D appearance and Safari performance are not verified. New buildings have shared service interiors and NPC navigation remains simplified.
+
+## v1.5 — Clean Interface
+- Compact HUD, one collapsible world menu, contextual interaction button, translucent joystick, clean-view toggle.
+- Map has a close button and updates the player marker without rebuilding the whole panel. Safe-area-aware controls for portrait and landscape.
+- Responsive desktop windows, scrollable app grids, non-overlapping taskbar clock, SVG window controls, smartphone and settings layout.
+- Built-in emoji literals removed from all application JS/HTML; interface uses SVG icons and text. Existing save text is cleaned at presentation where applicable.
+- Source audit and Chromium gameplay regression passed. Layout bounds checked at 320x568, 390x844, 844x390 and 1280x720 for world, menu, map, phone, settings, desktop and chat.
+- Testing used Canvas fallback in Chromium, not a real iPhone/Safari. No graphics/model upgrade in this release; the requested UI overhaul takes priority.
