@@ -182,3 +182,11 @@ Dengan Chromium yang sudah dibuka menggunakan remote debugging port 9337 dan dev
 - Channel sponsorship offers, digital product sales to NPC customers, startup prototype and capacity upgrades, creator rankings and simulated reviews.
 - All new payments and businesses use virtual currency. Document checks are basic length/type checks, not professional quality assessment. Sponsor completion checks new channel activity rather than semantic relevance. Startup prototypes are not deployed publicly.
 - Existing save migration, daily simulation and net-worth integration. Unit and mobile touch integration checks passed.
+
+## v2.0 — Living World Expansion
+- Continuous 6400 x 1960 world, twice the previous map area, with Nexus City, Port Meridian and Bukit Aruna.
+- 12 new fixed locations, four connecting roads, eight additional physical NPCs, three terminals and fare-based virtual intercity travel.
+- Regions app offers six purchasable plots. Build a resting house, warehouse or branch of an acquired company; construction completes the next game day and appears physically on the map.
+- Intercity supply orders debit player cash and credit supplier balances, consume supplier stock, arrive the next day and sell to NPC customers in the destination region.
+- Weekly career/wealth records for existing NPCs. No new population created; 25 physical agents represent the existing population. Houses are rest facilities rather than replacement primary residences; transport uses time advancement and relocation rather than a ride animation.
+- Unit, scene-logic, and mobile touch tests passed. Full 3D visuals and Safari performance still require device testing.
