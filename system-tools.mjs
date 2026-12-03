@@ -15,6 +15,6 @@ case 'new':return createFile(s,'Files',arg)?'Dokumen dibuat.':'Dokumen tidak dap
 case 'echo':return arg;case 'calc':try{return String(calculate(arg))}catch{return 'Ekspresi tidak valid.'}
 case 'balance':return 'Rp'+Math.round(s.cash).toLocaleString('id-ID');
 case 'date':return 'Hari '+s.day+' '+String(s.hour).padStart(2,'0')+':'+String(s.minute).padStart(2,'0');
-case 'systeminfo':{const h=hardwareStats(s);return 'Nexus OS 3.1 (virtual)\nRAM '+h.ram+' MB\nDisk '+h.disk+' GB'}
+case 'systeminfo':{const h=hardwareStats(s);return 'Nexus OS 3.2 (virtual)\nRAM '+h.ram+' MB\nDisk '+h.disk+' GB'}
 case 'apps':return s.owned.join('\n');case 'open':{const id=s.owned.find(x=>x.toLowerCase()===arg.toLowerCase());return id?{open:id}:'Aplikasi tidak ditemukan.'}
 case '':return '';default:return 'Perintah tidak dikenali. Ketik help. Terminal ini tidak mengakses sistem operasi nyata.'}}

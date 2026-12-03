@@ -260,3 +260,11 @@ Dengan Chromium yang sudah dibuka menggunakan remote debugging port 9337 dan dev
 - Task Manager displays simulated resource usage and can close virtual apps. Dark/light appearance, three icon sizes and desktop/taskbar context-menu pinning.
 - All 26 logic suites and 40 application window touch tests passed; four viewport sizes passed. Utility integration tests passed, including download/refund and theme controls.
 - Hardware readings and downloads are fictional. Actual Safari and real-device long-press behavior remain unverified. No arbitrary device-resolution changes or real executable installation.
+
+## v3.2 — Virtual Internet
+- Nexus Hosting provides up to eight unique local .nexus domains, daily virtual hosting fees and website snapshots published from Code Studio. Pages render inside a restricted sandbox, without external requests or script execution.
+- Site visit counts and optional digital product purchases are simulated daily; purchases transfer NPC balances to the player. Hosting suspends when the virtual balance cannot cover its fee.
+- Browser searches include published sites, direct domain navigation and persistent bookmarks.
+- Nexus Community supports discussion threads, player replies and rule-based NPC replies on the following game day.
+- Nexus Mail supports composing messages to fictional residents, sent mail, and next-day rule-based replies alongside the existing inbox.
+- All 28 unit/logic suites and targeted virtual internet touch workflows passed. There are 42 app icons. Websites and emails exist only in this local simulation; no external domain registration, real hosting, SMTP, or real multiplayer. Real Safari testing remains outstanding.
