@@ -72,3 +72,12 @@ Dengan Chromium yang sudah dibuka menggunakan remote debugging port 9337 dan dev
 - Papan nama bangunan, detail lingkungan dan ruang kerja.
 - Uji collision: node tests/movement.mjs (8 assertion). Smoke Chromium v0.5 berhasil dengan WebGL 3D.
 - Batas versi: belum semua objek dekoratif mempunyai collider; tap-to-move belum memakai pathfinding, NPC masih memakai rute sederhana, Safari dan FPS perangkat nyata belum diverifikasi.
+
+## v0.6 — Autonomous Society
+- 135 penduduk simulasi, 45 kelompok rumah tangga, 10 profesi; penghasilan, pengeluaran, saldo, aset, jadwal, energi, dan kontak masing-masing.
+- Ekonomi NPC berubah setiap hari game; ringkasan harian dan direktori melalui Nexus Society.
+- Lima NPC 3D mengikuti tujuan berdasarkan jam dan profesi, dengan collision dasar.
+- Chat kontekstual berdasarkan pekerjaan, waktu dan tingkat hubungan. Hubungan bersifat opsional.
+- Leaderboard dihitung dari aset dan saldo seluruh penduduk, termasuk pemain.
+- Model masyarakat masih agregat: bukan ekonomi tertutup dengan transaksi NPC berpasangan; belum semua NPC dirender atau memiliki rumah fisik tersendiri.
+- Uji unit: node tests/society.mjs dan node tests/movement.mjs.

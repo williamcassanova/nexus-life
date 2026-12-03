@@ -1,4 +1,4 @@
-const paths={
+const paths={Society:'<circle cx="8" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M2 21v-3a6 6 0 0 1 12 0v3m2-7a5 5 0 0 1 6 5v2"/>',
 Browser:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c-5 5-5 13 0 18 5-5 5-13 0-18Z"/>',
 Files:'<path d="M3 7V5h7l2 3h9v12H3z" fill="currentColor" opacity=".24"/><path d="M3 7V5h7l2 3h9v12H3zM3 10h18"/>',
 Bank:'<path d="m3 8 9-5 9 5H3zm2 3v7m5-7v7m4-7v7m5-7v7M3 21h18"/>',
