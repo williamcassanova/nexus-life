@@ -1,0 +1,3 @@
+import assert from 'node:assert/strict';
+import {initWorkspace,createFile,updateFile,deleteFile} from '../workspace.mjs';
+const s={day:1};const w=initWorkspace(s);assert.equal(w.files.length,0);const f=createFile(s,'Code Studio','test','<h1>Hi</h1>');assert.equal(f.content,'<h1>Hi</h1>');assert.equal(createFile(s,'Invalid','test'),false);assert.equal(createFile(s,'Files',' '),false);assert.equal(updateFile(s,f.id,'renamed','changed'),true);assert.equal(f.name,'renamed');assert.equal(f.content,'changed');assert.equal(deleteFile(s,f.id),true);assert.equal(deleteFile(s,f.id),false);assert.equal(initWorkspace(s),w);console.log('PASS 10 workspace assertions');

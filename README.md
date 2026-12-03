@@ -152,3 +152,11 @@ Dengan Chromium yang sudah dibuka menggunakan remote debugging port 9337 dan dev
 - Built-in emoji literals removed from all application JS/HTML; interface uses SVG icons and text. Existing save text is cleaned at presentation where applicable.
 - Source audit and Chromium gameplay regression passed. Layout bounds checked at 320x568, 390x844, 844x390 and 1280x720 for world, menu, map, phone, settings, desktop and chat.
 - Testing used Canvas fallback in Chromium, not a real iPhone/Safari. No graphics/model upgrade in this release; the requested UI overhaul takes priority.
+
+## v1.6 — Desktop usability
+- Reworked window focus, stacking, minimize/restore/close, and compact mobile mode; taskbar remains above windows. Show Desktop button gives direct access to app icons.
+- Taskbar buttons are updated without recreating them on every focus; application routing and button handlers are explicit.
+- Hardware shop accessible from Start, desktop and virtual search. Social links open their actual virtual platforms.
+- Files and all five premium apps have a local virtual document editor with create/edit/save/delete. These are text-based workspaces, not actual video renderers, code execution environments or AI models.
+- Chromium touch emulation tested all 29 apps for open/minimize/restore/maximize/close, file creation/save, and social navigation. Existing gameplay regression passed in 2D fallback.
+- No real Safari device testing, exhaustive testing of every in-app action, or new 3D art in this release.
