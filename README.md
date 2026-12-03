@@ -120,3 +120,11 @@ Dengan Chromium yang sudah dibuka menggunakan remote debugging port 9337 dan dev
 - Ready orders can be collected physically near the package spot in the active home; smartphone collection remains available.
 - Additional room furnishings and details.
 - 11 interaction assertions plus previous engine tests. Chromium smoke passes in Canvas fallback; WebGL smoke reached PC and existing apps, but complete 3D visual and Safari validation remain outstanding.
+
+## v1.2 — Human Intelligence
+- Local rule-based NPC decision engine for 135 residents, six personality traits, five goals, needs, mood, social bonds and career progress.
+- Decisions update with simulated game hours; conversations retain up to 12 recent memories per NPC.
+- Opportunities app: optional NPC project offers, accept/decline/complete, energy cost and actual payment from NPC balance.
+- Desktop and phone chat share the same reply engine. NPC world movement reacts to selected activities.
+- No external AI, LLM or paid API. Dialogue is intent/template based; not unrestricted natural-language intelligence. Physical NPC coverage is still limited.
+- Unit checks: tests/minds.mjs plus existing regression suites. Browser integration and visual verification remain outstanding for v1.2.
