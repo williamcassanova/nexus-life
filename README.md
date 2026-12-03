@@ -207,3 +207,11 @@ Dengan Chromium yang sudah dibuka menggunakan remote debugging port 9337 dan dev
 - Civilization app offers census, searchable paginated resident profiles, household members, company directory and event timeline. Nexus Daily now reports simulation events.
 - Household membership represents shared housing, not simulated biological genealogy. Ages are static, migration is simplified, and no birth/death simulation or separate local market per city is implemented.
 - 29 autonomy assertions, 100-day autonomy/company simulation, mobile touch integration, and regression checks.
+
+## v2.3 — Navigation and stability
+- Cached collision grid and A-star navigation with diagonal movement, obstacle checks, route smoothing and exact reachable destinations.
+- NPC path planning staggered at 120 ms intervals; agents move along planned paths with frame-time-adjusted speed. Rebuild navigation when physical buildings change.
+- World interaction scans avoid sorting all actors and buildings each frame. Map clicks use the SVG coordinate transform, including on portrait screens.
+- Opening world menus and maps pauses movement; keyboard input respects overlays, focus loss clears movement, and hidden pages save progress.
+- Intercity travel displays a route/arrival panel after committing the fare, destination and elapsed game time. It is not a fully animated vehicle ride.
+- Navigation tests, cross-city mobile touch tests, and gameplay smoke regression passed. Test save seeding now runs at page initialization to avoid visibility-save races. Actual Safari FPS and 3D rendering are not verified.

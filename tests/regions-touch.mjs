@@ -13,10 +13,12 @@ await cmd('Runtime.enable');await cmd('Page.enable');
 await cmd('Emulation.setDeviceMetricsOverride',{width:390,height:844,deviceScaleFactor:1,mobile:true});
 await cmd('Emulation.setTouchEmulationEnabled',{enabled:true,maxTouchPoints:2});
 async function tap(sel){await until(`!!document.querySelector(${JSON.stringify(sel)})`);const p=await evaluate(`(()=>{const e=document.querySelector(${JSON.stringify(sel)});e.scrollIntoView({block:'nearest',inline:'nearest'});const r=e.getBoundingClientRect();const x=r.x+r.width/2,y=r.y+r.height/2;return{x,y,hit:e.contains(document.elementFromPoint(x,y)),actual:document.elementFromPoint(x,y)?.outerHTML.slice(0,150)}})()`);assert.ok(p.hit,sel+' obstructed: '+JSON.stringify(p));await cmd('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[{x:p.x,y:p.y}]});await cmd('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});await wait(100)}
+async function reloadWithSave(save){const source=save===null?"localStorage.removeItem('nexus-life-save')":"localStorage.setItem('nexus-life-save',"+JSON.stringify(JSON.stringify(save))+")";const {identifier}=await cmd('Page.addScriptToEvaluateOnNewDocument',{source});await cmd('Page.reload');await until("!!document.querySelector('#interact')");await cmd('Page.removeScriptToEvaluateOnNewDocument',{identifier})}
 await cmd('Page.navigate',{url:game});await until("!!document.querySelector('#interact')");
-await evaluate("localStorage.removeItem('nexus-life-save')");await cmd('Page.reload');await until("document.querySelector('#interact')?.textContent.includes('Masuk rumah')");
-await until("!!localStorage.getItem('nexus-life-save')");await evaluate("(()=>{const s=JSON.parse(localStorage.getItem('nexus-life-save'));s.cash=1000000;s.owned.push('Design Pro','Video Studio','Code Studio','Business Suite','AI Lab');s.preferences.quality='canvas';localStorage.setItem('nexus-life-save',JSON.stringify(s))})()");
-await cmd('Page.reload');await until("document.querySelector('#interact')?.textContent.includes('Masuk rumah')");
+await reloadWithSave(null);await until("document.querySelector('#interact')?.textContent.includes('Masuk rumah')");
+await until("!!localStorage.getItem('nexus-life-save')");
+const seeded=await evaluate("(()=>{const s=JSON.parse(localStorage.getItem('nexus-life-save'));s.cash=1000000;s.owned.push('Design Pro','Video Studio','Code Studio','Business Suite','AI Lab');s.preferences.quality='canvas';return s})()");
+await reloadWithSave(seeded);await until("document.querySelector('#interact')?.textContent.includes('Masuk rumah')");
 await tap('#interact');await until("document.querySelector('#interact').textContent.includes('Keluar rumah')");
 await evaluate("window.dispatchEvent(new KeyboardEvent('keydown',{key:'w'}))");await until("document.querySelector('#interact').textContent.includes('Gunakan komputer')",30000);await evaluate("window.dispatchEvent(new KeyboardEvent('keyup',{key:'w'}))");await tap('#interact');await until("!document.querySelector('#desktop').classList.contains('hidden')");
 
@@ -30,11 +32,11 @@ assert.equal(await evaluate("JSON.parse(localStorage.getItem('nexus-life-save'))
 await tap('#body-Regions [data-tab=trade]');assert.ok(await evaluate("!!document.querySelector('#region-order')"));
 await tap('#body-Regions [data-tab=cities]');assert.ok(await evaluate("document.querySelector('#body-Regions').textContent.includes('Port Meridian')"));
 console.log('PASS mobile regional land, construction and trade UI');
-await evaluate("(()=>{const s=JSON.parse(localStorage.getItem('nexus-life-save'));s.position={x:1880,y:915};s.day+=1;s.preferences.quality='canvas';localStorage.setItem('nexus-life-save',JSON.stringify(s))})()");
-await cmd('Page.reload');await until("document.querySelector('#interact')?.textContent.includes('Terminal kota')");
+const terminalSave=await evaluate("(()=>{const s=JSON.parse(localStorage.getItem('nexus-life-save'));s.position={x:1880,y:915};s.day+=1;s.preferences.quality='canvas';return s})()");
+await reloadWithSave(terminalSave);await until("document.querySelector('#interact')?.textContent.includes('Terminal kota')");
 await tap('#interact');await until("!document.querySelector('#travel-panel').classList.contains('hidden')");
 const cash=await evaluate("JSON.parse(localStorage.getItem('nexus-life-save')).cash");
-await tap('#travel-panel [data-city=harbor]');await until("document.querySelector('#district-name').textContent==='Port Meridian'");
+await tap('#travel-panel [data-city=harbor]');await tap('#trip-done');await until("document.querySelector('#district-name').textContent==='Port Meridian'");
 assert.equal(await evaluate("JSON.parse(localStorage.getItem('nexus-life-save')).cash"),cash-1500);
 assert.ok(await evaluate("JSON.parse(localStorage.getItem('nexus-life-save')).regions.visits.includes('harbor')"));
 await tap('#menubtn');await tap('#mapbtn');assert.ok(await evaluate("document.querySelector('#district-map').getAttribute('viewBox').includes('6400')"));assert.ok(await evaluate("!!document.querySelector('[data-dest=land-h1]')"));
