@@ -215,3 +215,10 @@ Dengan Chromium yang sudah dibuka menggunakan remote debugging port 9337 dan dev
 - Opening world menus and maps pauses movement; keyboard input respects overlays, focus loss clears movement, and hidden pages save progress.
 - Intercity travel displays a route/arrival panel after committing the fare, destination and elapsed game time. It is not a fully animated vehicle ride.
 - Navigation tests, cross-city mobile touch tests, and gameplay smoke regression passed. Test save seeding now runs at page initialization to avoid visibility-save races. Actual Safari FPS and 3D rendering are not verified.
+
+## v2.4 — Living City
+- Physical NPCs choose local venues from activity, city and assigned branch roles. They follow navigation paths to entrances, enter after arrival and emerge when their destination changes.
+- Service rooms show up to four occupants from physical arrivals and scheduled local residents. Staff use simple working gestures; occupants are visual representations, not independently simulated shop transactions.
+- Eight road vehicles follow defined routes through the three cities, including short stops at intersections. They are decorative traffic, not a full traffic or passenger AI system.
+- Owned car boarding and disembarking use a short pose and vehicle transition. Regional projects show foundation and structure stages before completion.
+- All unit suites, ten mock-renderer scene scenarios, regional touch integration and gameplay smoke checks passed. Actual WebGL appearance and Safari FPS remain unverified; the latest browser regression used Canvas fallback.

@@ -1,6 +1,6 @@
 export const surfaces={grass:{base:'#8da981',grain:24,scale:3},road:{base:'#85898d',grain:19,scale:3},wood:{base:'#c6a483',grain:12,scale:2},wall:{base:'#e9e5dc',grain:7,scale:2},tile:{base:'#deded9',grain:5,scale:2}};
 export function seeded(seed){let a=seed>>>0;return()=>{a=(Math.imul(a,1664525)+1013904223)>>>0;return a/4294967296}}
-export function serviceKind(action){return ['market','shop'].includes(action)?'retail':action==='food'?'cafe':['bank','estate','owned'].includes(action)?'office':['industry','company','economy'].includes(action)?'business':'office'}
+export function serviceKind(action){return ['market','shop'].includes(action)?'retail':action==='food'?'cafe':['bank','estate','owned'].includes(action)?'office':['industry','company','economy','regions'].includes(action)?'business':'office'}
 export const serviceFurniture={
 retail:[{x:100,y:80,w:116,h:26},{x:100,y:176,w:116,h:26},{x:100,y:272,w:116,h:26},{x:392,y:56,w:120,h:50}],
 cafe:[{x:100,y:104,w:84,h:64},{x:100,y:240,w:84,h:64},{x:392,y:56,w:120,h:50}],
