@@ -113,3 +113,10 @@ Dengan Chromium yang sudah dibuka menggunakan remote debugging port 9337 dan dev
 - Optional synthesized ambience, footsteps, birds and engine audio, volume control.
 - World and desktop settings, persistent preferences, basic save validation and storage failure warning.
 - Visual assets remain stylized procedural models. Real-device FPS, RAM, audio and WebGL visual quality are not yet benchmarked on iOS; browser regression results should be checked separately.
+
+## v1.1 — Immersive Life
+- Timed interaction state machine for opening doors, sitting at the PC, standing, sleeping and collecting parcels.
+- Hinged 3D doors, animated joint poses, room parcel models and temporary carried parcel.
+- Ready orders can be collected physically near the package spot in the active home; smartphone collection remains available.
+- Additional room furnishings and details.
+- 11 interaction assertions plus previous engine tests. Chromium smoke passes in Canvas fallback; WebGL smoke reached PC and existing apps, but complete 3D visual and Safari validation remain outstanding.

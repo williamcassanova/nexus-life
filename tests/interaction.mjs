@@ -1,0 +1,3 @@
+import assert from 'node:assert/strict';
+import {spots,progress,poseAt,readyParcels,nearestSpot} from '../interaction.mjs';
+assert.equal(progress(100,0,500),0);assert.equal(progress(100,600,500),1);assert.equal(progress(0,250,500),.5);assert.ok(poseAt('sit',1).height<.66);assert.ok(poseAt('sit',1).knee>1);assert.equal(poseAt('sleep',1).tilt,-Math.PI/2);assert.ok(poseAt('parcel',.5).reach>.9);assert.ok(Math.abs(poseAt('stand',1).leg)<.0001);assert.equal(readyParcels({home:'a',orders:[{home:'a',ready:5},{home:'b',ready:1},{home:'a',ready:15}]},10).length,1);assert.equal(nearestSpot(spots.parcel,spots.parcel,10),true);assert.equal(nearestSpot(spots.bed,spots.parcel,10),false);console.log('PASS 11 interaction assertions');
