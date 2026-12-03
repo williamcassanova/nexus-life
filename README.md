@@ -128,3 +128,12 @@ Dengan Chromium yang sudah dibuka menggunakan remote debugging port 9337 dan dev
 - Desktop and phone chat share the same reply engine. NPC world movement reacts to selected activities.
 - No external AI, LLM or paid API. Dialogue is intent/template based; not unrestricted natural-language intelligence. Physical NPC coverage is still limited.
 - Unit checks: tests/minds.mjs plus existing regression suites. Browser integration and visual verification remain outstanding for v1.2.
+
+## v1.3 — Living Civilization
+- 24 independently operating NPC companies in four sectors and four districts.
+- Daily production, inventory, actual purchases from NPC balances, supply/demand pricing, capacity expansion and district development indicators.
+- Nexus Economy app: market history, business directory, acquisition, company cash transfers, dynamic paid shifts and district statistics.
+- Acquired companies continue to operate autonomously; their cash and inventory are included in the player's net worth.
+- Existing saves migrate without resetting progress. Initial company capital is deducted from their NPC owners' balances.
+- This is a simplified fictional economic simulation, not a closed macroeconomic model. Existing player manufacturing businesses remain separate. District growth is statistical, not physical construction.
+- Unit regression and browser smoke checks passed; browser checks ran in Canvas fallback. Safari and full 3D visual verification remain outstanding.
