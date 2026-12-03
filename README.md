@@ -56,3 +56,11 @@ Dengan Chromium yang sudah dibuka menggunakan remote debugging port 9337 dan dev
 - Nilai inventaris dan modal usaha masuk ke kekayaan bersih; leaderboard NPC berubah mengikuti hari simulasi.
 - Semua konten dan transaksi hanya ada di game. Konten multimedia masih berupa metadata simulatif, bukan video/live aktual.
 - Smoke test mencakup pencarian, posting, jual beli, perusahaan, dan kotak masuk.
+
+## v0.4 — Third-person & Nexus OS redesign
+- Kamera 3D perspektif dari belakang karakter, dengan rotasi drag dan kontrol gerak relatif terhadap kamera. Tap tanah untuk berjalan; kamera direset saat berpindah interior.
+- Penyesuaian jarak kamera terhadap dinding/bangunan, fog, dan framing layar portrait/landscape.
+- Desktop Windows-inspired dengan ikon SVG orisinal, taskbar terang, pencarian, system tray, pinned apps, Start menu dan titlebar.
+- Dekorasi emoji di antarmuka desktop/aplikasi dibersihkan; ikon aplikasi diganti SVG.
+- Fallback Canvas 2D tetap tersedia ketika WebGL tidak didukung.
+- Smoke test Chromium lulus untuk alur gameplay dan ikon desktop. GPU headless Termux tidak berhasil mengaktifkan WebGL pada pengujian v0.4; visual kamera 3D perlu diperiksa pada browser yang mendukung WebGL.
