@@ -1,6 +1,6 @@
 import {serviceFurniture,serviceKind} from './visual.mjs';
 export const PLAYER_RADIUS=10;
-export const furniture=[{x:124,y:92,w:116,h:72},{x:392,y:56,w:120,h:50},{x:392,y:112,w:28,h:35},{x:92,y:264,w:120,h:52},{x:192,y:288,w:50,h:34},{x:512,y:26,w:26,h:44},{x:44,y:356,w:24,h:24}];
+export const furniture=[{x:260,y:45,w:100,h:40},{x:124,y:92,w:116,h:72},{x:392,y:56,w:120,h:50},{x:392,y:112,w:28,h:35},{x:92,y:264,w:120,h:52},{x:192,y:288,w:50,h:34},{x:512,y:26,w:26,h:44},{x:44,y:356,w:24,h:24}];
 export const obstaclesFor=(points,indoors,venue=null)=>indoors?(venue?serviceFurniture[serviceKind(venue.action)]:furniture):points.filter(p=>p.id!=='park'&&p.kind!=='field');
 export function blocked(p,obstacles,radius=PLAYER_RADIUS){return obstacles.some(o=>{const x=Math.max(o.x-o.w/2,Math.min(p.x,o.x+o.w/2)),y=Math.max(o.y-o.h/2,Math.min(p.y,o.y+o.h/2));return (p.x-x)**2+(p.y-y)**2<radius**2})}
 export function slide(from,dx,dy,obstacles,bounds,radius=PLAYER_RADIUS){const clamp=p=>({x:Math.max(bounds.minX,Math.min(bounds.maxX,p.x)),y:Math.max(bounds.minY,Math.min(bounds.maxY,p.y))});let p=clamp(from);const steps=Math.max(1,Math.ceil(Math.hypot(dx,dy)/5));for(let i=0;i<steps;i++){const a=clamp({x:p.x+dx/steps,y:p.y});if(!blocked(a,obstacles,radius))p=a;const b=clamp({x:p.x,y:p.y+dy/steps});if(!blocked(b,obstacles,radius))p=b}return p}

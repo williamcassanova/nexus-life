@@ -222,3 +222,11 @@ Dengan Chromium yang sudah dibuka menggunakan remote debugging port 9337 dan dev
 - Eight road vehicles follow defined routes through the three cities, including short stops at intersections. They are decorative traffic, not a full traffic or passenger AI system.
 - Owned car boarding and disembarking use a short pose and vehicle transition. Regional projects show foundation and structure stages before completion.
 - All unit suites, ten mock-renderer scene scenarios, regional touch integration and gameplay smoke checks passed. Actual WebGL appearance and Safari FPS remain unverified; the latest browser regression used Canvas fallback.
+
+## v2.5 — Personal Life
+- Home kitchen with three recipes, ingredient inventory, and direct local purchases at markets and food counters. Cooking consumes virtual ingredients and advances the game clock by 20 minutes.
+- Abstract character condition and activity journal, plus rest recovery; this is a game statistic, not a real health model.
+- Two additional purchasable primary residences in Port Meridian and Bukit Aruna. Selecting a residence changes the active home and package destination; moving requires collecting existing orders.
+- Three per-home interior color themes, two extra jackets, smartphone activity page and contextual face-to-face NPC dialogue with saved conversation history.
+- Existing saves migrate without resetting progress. Interior geometry is still shared between primary houses; decoration items remain shared inventory. Cooking is menu-based, not a fully animated simulation. NPC dialogue remains rule-based.
+- Daily-life unit tests, all prior unit suites, ten mock-renderer scene checks, and mobile touch tests for cooking, local shopping and intercity home selection passed. Real Safari rendering and FPS remain unverified.
