@@ -190,3 +190,11 @@ Dengan Chromium yang sudah dibuka menggunakan remote debugging port 9337 dan dev
 - Intercity supply orders debit player cash and credit supplier balances, consume supplier stock, arrive the next day and sell to NPC customers in the destination region.
 - Weekly career/wealth records for existing NPCs. No new population created; 25 physical agents represent the existing population. Houses are rest facilities rather than replacement primary residences; transport uses time advancement and relocation rather than a ride animation.
 - Unit, scene-logic, and mobile touch tests passed. Full 3D visuals and Safari performance still require device testing.
+
+## v2.1 — Enterprise Manager
+- Manage acquired NPC firms in one app: four staff roles, up to eight staff per firm, wages paid to NPC accounts, production operators and manager-controlled production/maintenance policies.
+- Production machines, warehouse racks and delivery vehicles purchased from company cash and included in company assets. Machines wear with production and can be serviced.
+- Dispatch company stock to completed regional branches; deliveries consume fleet capacity, arrive the following day, and regional sales credit company cash.
+- Thirty-day operational reports, staffing costs, capital purchases and logistics transaction history. Reports use a simplified operational surplus, not full accrual accounting.
+- Management requires an acquired NPC firm. Legacy player-founded factories and service businesses retain separate systems. Logistics/sales staff are recorded and paid but do not yet independently affect output or demand; NPC managers automate production and servicing only. Delivery vehicles are capacity records, not new animated world vehicles.
+- Existing save migration, unit checks, scene-logic and mobile touch workflow tests.
