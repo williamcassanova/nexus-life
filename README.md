@@ -137,3 +137,10 @@ Dengan Chromium yang sudah dibuka menggunakan remote debugging port 9337 dan dev
 - Existing saves migrate without resetting progress. Initial company capital is deducted from their NPC owners' balances.
 - This is a simplified fictional economic simulation, not a closed macroeconomic model. Existing player manufacturing businesses remain separate. District growth is statistical, not physical construction.
 - Unit regression and browser smoke checks passed; browser checks ran in Canvas fallback. Safari and full 3D visual verification remain outstanding.
+
+## v1.4 — Dynamic World
+- District economic levels unlock up to three new buildings each, subject to available non-overlapping plots. Generated buildings persist in the save and participate in collision, map and service interactions.
+- Acquired companies can occupy generated offices, with the company name on the map and 3D signage; offices require sufficient district development.
+- 17 physical NPC agents instead of five, with additional district-local destinations and distance-based rendering.
+- Deterministic clear/cloudy/rainy weather changes every three in-game hours, animated rain overlay, weather-dependent lighting and nighttime street lamps.
+- 183 unit assertions and browser smoke suite passed in Canvas fallback. Full 3D appearance and Safari performance are not verified. New buildings have shared service interiors and NPC navigation remains simplified.
