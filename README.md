@@ -176,3 +176,9 @@ Dengan Chromium yang sudah dibuka menggunakan remote debugging port 9337 dan dev
 - Code Studio previews a restricted static HTML subset in a sandboxed iframe; no JavaScript, external resources or active forms.
 - Notifications displays recent virtual activity and mail, not real push notifications.
 - Unit suites, integrated gameplay regression, and six new mobile touch-emulation flows passed. Chromium loaded the 3D canvas in the regression run; full Safari and real-device visual/performance verification are still outstanding.
+
+## v1.9 — Digital Career
+- Freelancer contracts with software requirements, document delivery, simulated deadlines and payment from NPC company balances.
+- Channel sponsorship offers, digital product sales to NPC customers, startup prototype and capacity upgrades, creator rankings and simulated reviews.
+- All new payments and businesses use virtual currency. Document checks are basic length/type checks, not professional quality assessment. Sponsor completion checks new channel activity rather than semantic relevance. Startup prototypes are not deployed publicly.
+- Existing save migration, daily simulation and net-worth integration. Unit and mobile touch integration checks passed.
