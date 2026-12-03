@@ -167,3 +167,12 @@ Dengan Chromium yang sudah dibuka menggunakan remote debugging port 9337 dan dev
 - Four distinct service interior layouts (retail, cafe, office, business) with matching collision and Canvas fallback layout.
 - Existing compact emoji-free UI and desktop controls retained.
 - Visual unit checks and Three.js scene-logic checks with a mock renderer passed. Headless Chromium GPU process crashed even with SwiftShader, so actual WebGL rendering, appearance, FPS and Safari remain unverified. The game still supports Canvas fallback. Assets are stylized rather than photorealistic.
+
+## v1.8 — Interactive Computer
+- NexusSearch supports six tabs, per-tab back/forward navigation, and saved search history.
+- NexWork has six interactive question-based tasks. Incorrect answers do not award virtual money; correct answers consume energy and pay the player.
+- File Explorer supports nested folders, creating/editing/deleting files, moving files, and renaming/deleting empty folders. Existing workspace documents migrate in place.
+- Design Pro has a template poster editor with live title, subtitle, layout, shape and color controls.
+- Code Studio previews a restricted static HTML subset in a sandboxed iframe; no JavaScript, external resources or active forms.
+- Notifications displays recent virtual activity and mail, not real push notifications.
+- Unit suites, integrated gameplay regression, and six new mobile touch-emulation flows passed. Chromium loaded the 3D canvas in the regression run; full Safari and real-device visual/performance verification are still outstanding.

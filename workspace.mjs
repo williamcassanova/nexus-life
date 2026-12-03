@@ -1,10 +1,19 @@
 export const studioTypes={
-'Design Pro':{kind:'Desain',hint:'Judul, warna, tipografi dan konsep poster',sample:'Poster promosi\nJudul: Produk lokal\nWarna: biru dan putih'},
+'Design Pro':{kind:'Desain',hint:'Buat poster sederhana dengan judul, warna dan tata letak.',sample:'Produk lokal'},
 'Video Studio':{kind:'Storyboard',hint:'Urutan adegan, durasi dan narasi',sample:'Adegan 1 — pembuka\nAdegan 2 — isi\nAdegan 3 — penutup'},
-'Code Studio':{kind:'Kode',hint:'Tulis HTML, CSS atau pseudocode. Kode disimpan sebagai teks, tidak dijalankan.',sample:'<h1>Website bisnis</h1>\n<p>Selamat datang.</p>'},
+'Code Studio':{kind:'Kode',hint:'Tulis HTML statis. Preview tidak menjalankan JavaScript atau mengambil sumber dari internet.',sample:'<h1>Website bisnis</h1>\n<p>Selamat datang.</p>'},
 'Business Suite':{kind:'Rencana bisnis',hint:'Produk, pelanggan, biaya dan target',sample:'Produk:\nTarget pelanggan:\nBiaya:\nRencana penjualan:'},
 'AI Lab':{kind:'Eksperimen lokal',hint:'Catat hipotesis, data dan hasil eksperimen. Tidak memakai API AI.',sample:'Hipotesis:\nData:\nHasil:'}};
-export function initWorkspace(s){s.workspace??={version:1,next:1,files:[]};return s.workspace}
-export function createFile(s,app,name,content=''){const w=initWorkspace(s);if(!Object.hasOwn(studioTypes,app)&&app!=='Files')return false;if(w.files.length>=100||!name.trim())return false;const f={id:w.next++,app,name:name.trim().slice(0,60),content:String(content).slice(0,12000),day:s.day};w.files.push(f);return f}
-export function updateFile(s,id,name,content){const f=initWorkspace(s).files.find(f=>f.id===id);if(!f||!name.trim())return false;f.name=name.trim().slice(0,60);f.content=String(content).slice(0,12000);f.day=s.day;return true}
+const color=(s,fallback)=>/^#[0-9a-f]{6}$/i.test(s)?s:fallback;
+export function normalizeDesign(d={}){return {title:String(d.title??'Produk lokal').slice(0,80),subtitle:String(d.subtitle??'Kualitas untuk setiap hari').slice(0,140),background:color(d.background,'#173653'),foreground:color(d.foreground,'#ffffff'),accent:color(d.accent,'#7cc9b6'),layout:['center','left','split'].includes(d.layout)?d.layout:'center',shape:['circle','square','none'].includes(d.shape)?d.shape:'circle',size:Math.max(18,Math.min(44,Number(d.size)||32))}}
+export function initWorkspace(s){const w=s.workspace??={version:1,next:1,files:[]};w.folders??=[];w.nextFolder??=1;for(const f of w.files){f.folder??=null;if(f.app==='Design Pro'&&!f.design)f.design=normalizeDesign({title:f.content?.split('\n')[0]||f.name})}w.version=2;return w}
+const validFolder=(w,id)=>id===null||w.folders.some(f=>f.id===id);
+export function createFile(s,app,name,content='',folder=null){const w=initWorkspace(s);if(!Object.hasOwn(studioTypes,app)&&app!=='Files')return false;if(w.files.length>=100||!String(name).trim()||!validFolder(w,folder))return false;const f={id:w.next++,app,name:String(name).trim().slice(0,60),content:String(content).slice(0,12000),day:s.day,folder};if(app==='Design Pro')f.design=normalizeDesign({title:f.content||f.name});w.files.push(f);return f}
+export function updateFile(s,id,name,content){const f=initWorkspace(s).files.find(f=>f.id===id);if(!f||!String(name).trim())return false;f.name=String(name).trim().slice(0,60);f.content=String(content).slice(0,12000);f.day=s.day;return true}
+export function updateDesign(s,id,design){const f=initWorkspace(s).files.find(f=>f.id===id&&f.app==='Design Pro');if(!f)return false;f.design=normalizeDesign(design);f.content=f.design.title+'\n'+f.design.subtitle;f.day=s.day;return true}
 export function deleteFile(s,id){const w=initWorkspace(s),i=w.files.findIndex(f=>f.id===id);if(i<0)return false;w.files.splice(i,1);return true}
+export function createFolder(s,name,parent=null){const w=initWorkspace(s),label=String(name).trim().slice(0,40);if(!label||w.folders.length>=40||!validFolder(w,parent)||w.folders.some(f=>f.parent===parent&&f.name.toLowerCase()===label.toLowerCase()))return false;const f={id:w.nextFolder++,name:label,parent};w.folders.push(f);return f}
+export function moveFile(s,id,folder){const w=initWorkspace(s),f=w.files.find(f=>f.id===id);if(!f||!validFolder(w,folder))return false;f.folder=folder;return true}
+export function renameFolder(s,id,name){const w=initWorkspace(s),f=w.folders.find(x=>x.id===id),label=String(name).trim().slice(0,40);if(!f||!label||w.folders.some(x=>x.id!==id&&x.parent===f.parent&&x.name.toLowerCase()===label.toLowerCase()))return false;f.name=label;return true}
+export function deleteFolder(s,id){const w=initWorkspace(s);if(w.files.some(f=>f.folder===id)||w.folders.some(f=>f.parent===id))return false;const i=w.folders.findIndex(f=>f.id===id);if(i<0)return false;w.folders.splice(i,1);return true}
+export function folderPath(w,id){const out=[],seen=new Set();while(id!==null&&!seen.has(id)){seen.add(id);const f=w.folders.find(x=>x.id===id);if(!f)break;out.unshift(f);id=f.parent}return out}
