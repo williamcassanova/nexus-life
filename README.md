@@ -64,3 +64,11 @@ Dengan Chromium yang sudah dibuka menggunakan remote debugging port 9337 dan dev
 - Dekorasi emoji di antarmuka desktop/aplikasi dibersihkan; ikon aplikasi diganti SVG.
 - Fallback Canvas 2D tetap tersedia ketika WebGL tidak didukung.
 - Smoke test Chromium lulus untuk alur gameplay dan ikon desktop. GPU headless Termux tidak berhasil mengaktifkan WebGL pada pengujian v0.4; visual kamera 3D perlu diperiksa pada browser yang mendukung WebGL.
+
+## v0.5 — Living World controls
+- Joystick sentuh analog, tombol lari, WASD + Shift, kamera third-person tetap bisa digeser.
+- Gerakan pemain mengikuti delta waktu dengan batas substep. Collision berbentuk lingkaran terhadap bangunan dan furnitur utama; sliding dan pemulihan posisi save yang berada di dalam objek.
+- Model manusia low-poly dengan detail wajah, pakaian, sendi siku/lutut, animasi jalan, lari, idle dan rotasi yang diperhalus.
+- Papan nama bangunan, detail lingkungan dan ruang kerja.
+- Uji collision: node tests/movement.mjs (8 assertion). Smoke Chromium v0.5 berhasil dengan WebGL 3D.
+- Batas versi: belum semua objek dekoratif mempunyai collider; tap-to-move belum memakai pathfinding, NPC masih memakai rute sederhana, Safari dan FPS perangkat nyata belum diverifikasi.
