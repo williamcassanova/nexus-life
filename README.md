@@ -81,3 +81,11 @@ Dengan Chromium yang sudah dibuka menggunakan remote debugging port 9337 dan dev
 - Leaderboard dihitung dari aset dan saldo seluruh penduduk, termasuk pemain.
 - Model masyarakat masih agregat: bukan ekonomi tertutup dengan transaksi NPC berpasangan; belum semua NPC dirender atau memiliki rumah fisik tersendiri.
 - Uji unit: node tests/society.mjs dan node tests/movement.mjs.
+
+## v0.7 — Business Empire
+- EstateHub supports property portfolios, room occupancy, actual NPC tenants, adjustable rent, daily rental transfers, maintenance, and resale.
+- Nexus Industry supports four production types, named businesses, materials, batch production, inventory, sales to NPCs, named staff, wages, and a transaction ledger.
+- Existing properties migrate to the new portfolio. Old automatic asset payouts are replaced by the new property model.
+- NPC purchases and rents debit NPC balances; wages credit NPC balances. Non-rental regional assets still use simulated operating revenue.
+- Engine tests: tests/empire.mjs, tests/society.mjs, tests/movement.mjs.
+- Browser interface and Safari performance need further validation. Existing service company and new manufacturing businesses are separate; territorial assets are fictional concessions.
